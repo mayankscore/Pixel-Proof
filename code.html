@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<title>CloakPixel — Consumer Identity Armor for the AI Age</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandYellow: '#FFDE00',
+            brandYellowHover: '#E5C700',
+            brandYellowLight: '#FFF8BF',
+            brandYellowTint: '#FFFDF0',
+            brandDark: '#0B0F19',
+            brandTeal: '#00BA88',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          boxShadow: {
+            'glow-yellow': '0 10px 40px -10px rgba(255, 222, 0, 0.45)',
+            'card-elevated': '0 12px 30px -8px rgba(11, 15, 25, 0.08), 0 4px 12px -4px rgba(11, 15, 25, 0.04)',
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+    }
+    ::-webkit-scrollbar { display: none; }
+    
+    /* Range Slider Styling for Seamless Handle */
+    .slider-range-input {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: ew-resize;
+    }
+    .slider-range-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 44px;
+      height: 44px;
+      opacity: 0;
+      cursor: ew-resize;
+    }
+    .slider-range-input::-moz-range-thumb {
+      width: 44px;
+      height: 44px;
+      opacity: 0;
+      cursor: ew-resize;
+    }
+
+    /* Cyber matrix AI scramble scan lines */
+    .ai-wireframe-grid {
+      background-image: linear-gradient(rgba(244, 63, 94, 0.15) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(244, 63, 94, 0.15) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Smooth Hover Focus Effect across Cards and Blocks */
+    .interactive-card,
+    .interactive-card-dark,
+    .interactive-block {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+                  box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+                  background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+                  border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, box-shadow, opacity, filter;
+    }
+
+    /* Hover Zoom & Highlight on Single Interactive Cards */
+    .interactive-card:hover {
+      transform: translateY(-4px) scale(1.045);
+      background-color: #ffffff;
+      border-color: #f59e0b;
+      box-shadow: 0 25px 45px -12px rgba(11, 15, 25, 0.14), 0 0 0 2px rgba(255, 222, 0, 0.55);
+      z-index: 30;
+      position: relative;
+    }
+
+    /* Hover Zoom on Interactive Hero Demo Block */
+    .interactive-block:hover {
+      transform: translateY(-4px) scale(1.035);
+      border-color: #f59e0b;
+      box-shadow: 0 30px 50px -15px rgba(11, 15, 25, 0.16), 0 0 0 2px rgba(255, 222, 0, 0.6);
+      z-index: 30;
+      position: relative;
+    }
+
+    /* Distinct hover variant for dark CTA hero / banner */
+    .interactive-card-dark:hover {
+      transform: translateY(-4px) scale(1.04);
+      background-color: #0f1524;
+      border-color: #f59e0b;
+      box-shadow: 0 30px 55px -12px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 222, 0, 0.5);
+      z-index: 30;
+      position: relative;
+    }
+
+    /* Focus & Blur Effect across Sibling Cards within Card Containers using :has(:hover) */
+    .card-container:has(.interactive-card:hover) .interactive-card:not(:hover) {
+      transform: scale(0.965);
+      opacity: 0.65;
+      filter: blur(1.5px);
+    }
+
+    /* Section-level Focus & Blur on Hero Grid */
+    .hero-container:has(.interactive-block:hover) .hero-text-block {
+      transform: scale(0.98);
+      opacity: 0.72;
+      filter: blur(1.2px);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+</style>
+</head>
+<body class="bg-[#FBFBFC] font-sans text-slate-800 antialiased selection:bg-brandYellow selection:text-brandDark">
+<!-- TOP NAV (Balanced Clean White with Brand Yellow Accent) -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/90 transition-all">
+<div class="h-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2.5 group" data-path="home" href="#">
+<div class="w-9 h-9 rounded-xl bg-brandDark flex items-center justify-center text-brandYellow shadow-sm group-hover:scale-105 transition-transform border border-black/10">
+<span class="material-symbols-outlined text-xl">shield_lock</span>
+</div>
+<span class="font-display font-extrabold text-xl tracking-tight text-brandDark">Pixel<span class="text-amber-500">Proof</span></span>
+</a>
+<nav class="hidden md:flex items-center gap-1 font-display text-sm font-semibold text-slate-600">
+<a class="px-3 py-1.5 rounded-lg hover:text-brandDark hover:bg-slate-100 transition-colors" data-path="how-it-works" href="#how-it-works">How It Works</a>
+<a class="px-3 py-1.5 rounded-lg hover:text-brandDark hover:bg-slate-100 transition-colors" data-path="features" href="#features">Features</a>
+<a class="px-3 py-1.5 rounded-lg hover:text-brandDark hover:bg-slate-100 transition-colors" data-path="compare" href="#compare">Compare</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<a class="hidden sm:inline-flex px-3 py-1.5 text-xs font-mono font-semibold text-slate-700 hover:text-brandDark hover:bg-slate-100 rounded-lg transition-colors" data-path="sign-in" href="#">Sign In</a>
+<a class="px-4 py-2 rounded-xl bg-brandYellow text-brandDark font-display text-xs font-extrabold shadow-sm hover:bg-brandYellowHover hover:shadow transition-all flex items-center gap-1.5 border border-amber-300" data-path="protect-free" href="#protect-photo">
+<span class="material-symbols-outlined text-base">enhanced_encryption</span>
+<span>Protect Photos Free</span>
+</a>
+</div>
+</div>
+</header>
+<!-- MAIN CONTENT -->
+<main class="w-full pt-16">
+<!-- 1. CATCHY HERO SECTION (Balanced Pure White + Soft Sunburst Glow + Yellow Highlights) -->
+<section class="relative w-full bg-gradient-to-b from-[#FFFDF0] via-white to-[#F8FAFC] border-b border-slate-200/90 px-4 sm:px-6 lg:px-8 pt-10 pb-16 lg:py-20 overflow-hidden">
+<!-- Ambient Warm Radiant Glows behind crisp white surface -->
+<div class="absolute -top-32 right-1/4 w-[500px] h-[500px] rounded-full bg-amber-200/35 blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/3 -left-20 w-80 h-80 rounded-full bg-brandYellow/25 blur-3xl pointer-events-none"></div>
+<div class="hero-container max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+<!-- Left Hero Column: Bold, Friendly & High-Trust Norton-style Consumer Appeal -->
+<div class="hero-text-block lg:col-span-6 xl:col-span-6 flex flex-col items-start gap-5 transition-all duration-300">
+<!-- Trust Badge -->
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-amber-300 text-slate-900 font-mono text-xs font-bold shadow-sm">
+<span class="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="material-symbols-outlined text-sm text-amber-500">verified_user</span>
+<span>Next-Gen Biometric Armor</span>
+</div>
+<!-- Expressive Headline -->
+<h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.35rem] text-brandDark tracking-tight leading-[1.12]">
+          Keep Your Photos Safe from AI Deepfakes &amp; Face Scrapers.
+        </h1>
+<!-- Short, Accessible Subtext -->
+<p class="font-sans text-base sm:text-lg text-slate-600 font-normal max-w-lg leading-relaxed">Make portraits <span class="font-semibold text-slate-900 underline decoration-amber-400 decoration-2">un-clonable to AI scrapers</span> without losing quality.</p>
+<!-- CTA Action Cluster -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto pt-1">
+<a class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brandDark text-brandYellow font-display text-sm font-bold shadow-lg shadow-black/10 hover:bg-neutral-800 transition-all hover:scale-[1.02] active:scale-[0.98] border border-brandDark" data-path="protect-photo" href="#protect-photo" id="protect-photo">
+<span class="material-symbols-outlined text-lg text-brandYellow">shield</span>
+<span>Protect a Photo Free (3 Sec)</span>
+</a>
+</div>
+<!-- Micro-Reassurance Badges -->
+<div class="flex flex-wrap items-center gap-4 text-xs font-mono font-medium text-slate-600 pt-1">
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm text-emerald-600">lock</span> Zero cloud storage</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm text-amber-500">bolt</span> 100% On-Device</span>
+<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm text-blue-600">verified</span> Retains HD Quality</span>
+</div>
+</div>
+<!-- Right Column: Interactive Before/After Split Slider Showcase -->
+<div class="lg:col-span-6 xl:col-span-6 flex flex-col items-center justify-center">
+<!-- Outer Elevated Card with Crisp Outline & Subtle Yellow Accent Line -->
+<div class="interactive-block w-full max-w-[540px] bg-white rounded-3xl p-3 sm:p-4 shadow-card-elevated border border-slate-200/90 relative cursor-pointer">
+<!-- Top Control Header -->
+<div class="flex items-center justify-between px-3 py-2 bg-slate-50/90 rounded-2xl border border-slate-200/80 mb-3">
+<div class="flex items-center gap-2">
+<span class="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="font-mono text-[11px] font-bold text-slate-800 tracking-wider">LIVE PERTURBATION DEMO</span>
+</div>
+<div class="flex items-center gap-1.5 text-[11px] font-mono text-slate-500 bg-white px-2 py-0.5 rounded-md border border-slate-200">
+<span class="material-symbols-outlined text-xs text-amber-500">drag_indicator</span>
+<span>Drag slider to test</span>
+</div>
+</div>
+<!-- Interactive Before & After Comparison Slider Container -->
+<div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 shadow-inner select-none" id="sliderContainer">
+<!-- UNDER LAYER: "AI Scraper View" (Crisp photo visible + subtle biometric mismatch scan lines & error telemetry) -->
+<div class="absolute inset-0 w-full h-full">
+<!-- Base photo displayed crisp without blur or heavy blackout -->
+<img alt="AI Scraper biometric recognition attempt" class="w-full h-full object-cover select-none" src="https://lh3.googleusercontent.com/aida/ALJJyrBCqLIkV7hi0Jnop7F5EqJildGu3OiDy-bzs2M-P49e7F4AQayROI_Q3kAIi9Amn8G3nxf8CcT-0GDNoyytUac54-j5kC9_hQsS_AMWjEcU8ODZD7JwWLiG_mnOA9vO19U7ULcZ8Oz5-IbaoPnTcajPwVnG-ozMCZ27OmFuMksF0LygofMYKpd5-i9k7hMN28dxO3Fqta33nyWbdMX_nb1OwHkso44ks7VHakxdDCsMJg"/>
+<!-- Subtle high-tech AI detection wireframe grid overlay without obscuring the face -->
+<div class="absolute inset-0 ai-wireframe-grid opacity-40 pointer-events-none"></div>
+<!-- Subtle facial telemetry and landmark scan box -->
+<div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none">
+<div class="w-60 h-64 rounded-2xl border border-dashed border-rose-500/70 bg-rose-950/15 backdrop-blur-[0.5px] flex flex-col items-center justify-between p-3 relative animate-pulse">
+<div class="absolute -top-3 left-3 bg-rose-600 text-white font-mono text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider shadow-sm">
+                    Landmark Detection Error
+                  </div>
+<div class="w-full flex justify-between font-mono text-[10px] text-rose-300">
+<span>MESH: MISALIGNED</span>
+<span>NOISE: ACTIVE</span>
+</div>
+<!-- Subtle biometric scan points on facial landmarks -->
+<div class="w-full flex justify-around px-4 my-auto">
+<span class="w-2.5 h-2.5 rounded-full border border-rose-400 bg-rose-500/40 animate-ping"></span>
+<span class="w-2.5 h-2.5 rounded-full border border-rose-400 bg-rose-500/40"></span>
+<span class="w-2.5 h-2.5 rounded-full border border-rose-400 bg-rose-500/40 animate-ping"></span>
+</div>
+<div class="p-1.5 px-3 rounded-lg bg-black/75 border border-rose-500/50 text-rose-300 flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-sm text-rose-400">no_photography</span>
+<span class="font-mono text-[10px] font-bold tracking-tight">AI Mesh Scrambled • Error 409</span>
+</div>
+<div class="w-full flex justify-between font-mono text-[9px] text-rose-300/90 pt-1">
+<span>LATENT SPACE: VOID</span>
+<span>CONFIDENCE: 0.0%</span>
+</div>
+</div>
+</div>
+<!-- Top-Right Tag for AI View -->
+<div class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-lg bg-rose-950/85 backdrop-blur-md border border-rose-500/60 text-rose-300 font-mono text-[11px] font-bold flex items-center gap-1.5 shadow-md">
+<span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+<span>AI Scraper View (Blinded)</span>
+</div>
+</div>
+<!-- OVER LAYER: "Original Photo / Protected View" (Clipped dynamically based on slider position) -->
+<div class="absolute inset-0 w-full h-full overflow-hidden transition-none" id="humanViewLayer" style="clip-path: inset(0 48% 0 0);">
+<img alt="Original Photo natural human view" class="w-full h-full object-cover select-none" src="https://lh3.googleusercontent.com/aida/ALJJyrBCqLIkV7hi0Jnop7F5EqJildGu3OiDy-bzs2M-P49e7F4AQayROI_Q3kAIi9Amn8G3nxf8CcT-0GDNoyytUac54-j5kC9_hQsS_AMWjEcU8ODZD7JwWLiG_mnOA9vO19U7ULcZ8Oz5-IbaoPnTcajPwVnG-ozMCZ27OmFuMksF0LygofMYKpd5-i9k7hMN28dxO3Fqta33nyWbdMX_nb1OwHkso44ks7VHakxdDCsMJg"/>
+<!-- Top-Left Tag for Original / Protected View -->
+<div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-md border border-slate-200 text-slate-800 font-mono text-[11px] font-bold flex items-center gap-1.5 shadow-md">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span>Original Photo (Human View)</span>
+</div>
+</div>
+<!-- VERTICAL DIVIDER LINE & DRAGGABLE HANDLE -->
+<div class="absolute top-0 bottom-0 z-20 pointer-events-none" id="sliderDivider" style="left: 52%;">
+<div class="w-0.5 h-full bg-brandYellow shadow-[0_0_8px_rgba(255,222,0,0.8)] mx-auto"></div>
+<div class="absolute top-1/2 -translate-y-1/2 -left-5 w-10 h-10 rounded-full bg-brandDark text-brandYellow border-2 border-brandYellow shadow-xl flex items-center justify-center cursor-ew-resize">
+<span class="material-symbols-outlined text-lg">compare_arrows</span>
+</div>
+</div>
+<!-- TRANSPARENT INVISIBLE NATIVE RANGE SLIDER FOR FLUID TOUCH & MOUSE INTERACTION -->
+<input aria-label="Compare Original Photo and AI Scraper View" class="slider-range-input absolute inset-0 w-full h-full z-30 opacity-0 cursor-ew-resize m-0 p-0" id="comparisonSliderInput" max="100" min="0" type="range" value="52"/>
+<!-- Floating Status Badges at Bottom Over Image -->
+<div class="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between gap-2 pointer-events-none">
+<div class="bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-xl border border-slate-200 shadow-md flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-emerald-600">verified</span>
+<span class="font-display font-bold text-xs text-slate-900">Protected View (Immune to AI)</span>
+</div>
+<div class="bg-brandYellow/95 backdrop-blur-md px-3 py-1.5 rounded-xl border border-amber-300 shadow-md font-mono text-[11px] font-extrabold text-brandDark">
+                Visual Quality: 100%
+              </div>
+</div>
+</div>
+<!-- Bottom Micro-Bar -->
+<div class="flex items-center justify-between px-2 pt-2.5 text-slate-500 font-mono text-[11px]">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs text-amber-500">memory</span><span>PixelProof On-Device Perturbation</span></span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs text-emerald-600">check_circle</span><span>Zero Visual Degradation</span></span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. SOCIAL PROOF LOGO BAR (Refined Framed Banner with Subtle Tint) -->
+<section class="w-full bg-[#FAFAFC] border-b border-slate-200/90 py-5 px-4 sm:px-6 lg:px-8">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-2 text-slate-600 font-mono text-xs font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-base text-amber-500">award_star</span>
+<span>Featured &amp; Recognized In</span>
+</div>
+<div class="flex flex-wrap items-center justify-center gap-8 text-slate-400 font-display font-bold text-sm sm:text-base">
+<span class="hover:text-slate-900 transition-colors cursor-default">Consumer Reports</span>
+<span class="hover:text-slate-900 transition-colors cursor-default font-serif italic font-normal">WIRED</span>
+<span class="hover:text-slate-900 transition-colors cursor-default">Today Show Tech</span>
+<span class="hover:text-slate-900 transition-colors cursor-default font-mono">TechCrunch</span>
+<span class="hover:text-slate-900 transition-colors cursor-default tracking-widest uppercase text-xs">The Verge</span>
+</div>
+</div>
+</section>
+<!-- 3. HOW IT WORKS: 3 STEPS (Bounded Cards with Rounded-2xl, Crisp Borders & Hover Focus Effect) -->
+<section class="w-full bg-[#FFFFFF] py-20 px-4 sm:px-6 lg:px-8 relative" id="how-it-works">
+<div class="max-w-6xl mx-auto flex flex-col gap-12">
+<!-- Section Title -->
+<div class="text-center max-w-xl mx-auto flex flex-col items-center gap-2.5">
+<span class="px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-mono text-xs font-bold uppercase tracking-wider">
+          Simple 3-Step Flow
+        </span>
+<h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">Protected in Seconds</h2>
+<p class="text-slate-600 text-base">Zero install required. Drag, drop, and protect in seconds.</p>
+</div>
+<!-- 3 Step Cards Grid with Interactive Card Container -->
+<div class="card-container grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+<!-- Step 1 Card -->
+<div class="interactive-card bg-white border border-slate-200/90 rounded-2xl p-7 flex flex-col gap-4 shadow-sm group">
+<div class="flex items-center justify-between">
+<div class="w-11 h-11 rounded-xl bg-brandYellow text-brandDark font-display font-black text-lg flex items-center justify-center shadow-sm border border-amber-300">
+              1
+            </div>
+<span class="font-mono text-xs text-slate-400 font-medium">STEP 01</span>
+</div>
+<div>
+<h3 class="font-display font-bold text-xl text-slate-900 group-hover:text-amber-600 transition-colors">Upload Portrait</h3>
+<p class="text-slate-600 text-sm leading-relaxed mt-1.5">
+              Choose any photo from your phone, tablet, or laptop. No account or setup needed.
+            </p>
+</div>
+<div class="pt-6 mt-auto flex items-center justify-between border-t border-slate-100 text-slate-400">
+<span class="font-mono text-[11px] text-slate-500">Supports JPG, PNG, HEIC</span>
+<span class="material-symbols-outlined text-3xl text-slate-300 group-hover:text-amber-500 transition-colors">upload_file</span>
+</div>
+</div>
+<!-- Step 2 Card -->
+<div class="interactive-card bg-white border border-slate-200/90 rounded-2xl p-7 flex flex-col gap-4 shadow-sm group">
+<div class="flex items-center justify-between">
+<div class="w-11 h-11 rounded-xl bg-brandDark text-brandYellow font-display font-black text-lg flex items-center justify-center shadow-sm border border-black/20">
+              2
+            </div>
+<span class="font-mono text-xs text-slate-400 font-medium">STEP 02</span>
+</div>
+<div>
+<h3 class="font-display font-bold text-xl text-slate-900 group-hover:text-amber-600 transition-colors">Apply Cloak</h3>
+<p class="text-slate-600 text-sm leading-relaxed mt-1.5">
+              One click mathematically alters subtle sub-pixel values so facial recognition AI reads pure chaos.
+            </p>
+</div>
+<div class="pt-6 mt-auto flex items-center justify-between border-t border-slate-100 text-slate-400">
+<span class="font-mono text-[11px] text-emerald-600 font-semibold">100% on-device CPU</span>
+<span class="material-symbols-outlined text-3xl text-slate-300 group-hover:text-brandDark transition-colors">security</span>
+</div>
+</div>
+<!-- Step 3 Card -->
+<div class="interactive-card bg-white border border-slate-200/90 rounded-2xl p-7 flex flex-col gap-4 shadow-sm group">
+<div class="flex items-center justify-between">
+<div class="w-11 h-11 rounded-xl bg-emerald-500 text-white font-display font-black text-lg flex items-center justify-center shadow-sm border border-emerald-600">
+              3
+            </div>
+<span class="font-mono text-xs text-slate-400 font-medium">STEP 03</span>
+</div>
+<div>
+<h3 class="font-display font-bold text-xl text-slate-900 group-hover:text-emerald-600 transition-colors">Share Freely</h3>
+<p class="text-slate-600 text-sm leading-relaxed mt-1.5">
+              Post to Instagram, LinkedIn, dating apps, or school portfolios with permanent peace of mind.
+            </p>
+</div>
+<div class="pt-6 mt-auto flex items-center justify-between border-t border-slate-100 text-slate-400">
+<span class="font-mono text-[11px] text-slate-500">Full resolution download</span>
+<span class="material-symbols-outlined text-3xl text-slate-300 group-hover:text-emerald-500 transition-colors">verified</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. 3 CORE DEFENSE PILLARS (Tinted Soft Warm Backdrop with Crisp Outlines & Hover Focus Effect) -->
+<section class="w-full bg-[#FFFDF5] py-20 px-4 sm:px-6 lg:px-8" id="features">
+<div class="max-w-6xl mx-auto flex flex-col gap-12">
+<!-- Section Header -->
+<div class="max-w-2xl">
+<span class="font-mono text-xs font-bold text-amber-700 bg-amber-100/80 px-3 py-1 rounded-full uppercase tracking-wider">
+          Total Identity Protection
+        </span>
+<h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight mt-3">
+          Armor Engineered for Your Face
+        </h2>
+<p class="text-slate-600 text-base mt-2">Engineered for parents, creators, and professionals online.</p>
+</div>
+<!-- 3 Pillar Bounded Cards Container -->
+<div class="card-container grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+<!-- Pillar 1 -->
+<div class="interactive-card bg-white border border-slate-200/90 rounded-2xl p-7 flex flex-col justify-between shadow-sm">
+<div>
+<div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center mb-5 shadow-sm">
+<span class="material-symbols-outlined text-2xl">face_retouching_off</span>
+</div>
+<h3 class="font-display font-bold text-xl text-slate-900">Stop Face Swapping</h3>
+<p class="text-slate-600 text-sm mt-2.5 leading-relaxed">
+              Completely breaks the latent space inside automated deepfake generators. Swap engines crash or yield unrecognizable noise when attempting to synthesize your likeness.
+            </p>
+</div>
+<div class="mt-8 pt-4 border-t border-slate-100 flex items-center gap-2 font-mono text-xs text-slate-800">
+<span class="material-symbols-outlined text-base text-emerald-600">check_circle</span>
+<span class="font-semibold">Immune to swap bots</span>
+</div>
+</div>
+<!-- Pillar 2 -->
+<div class="interactive-card bg-white border border-slate-200/90 rounded-2xl p-7 flex flex-col justify-between shadow-sm">
+<div>
+<div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center mb-5 shadow-sm">
+<span class="material-symbols-outlined text-2xl">block</span>
+</div>
+<h3 class="font-display font-bold text-xl text-slate-900">Halt Model Scraping</h3>
+<p class="text-slate-600 text-sm mt-2.5 leading-relaxed">
+              Prevents autonomous web scrapers and AI tech monopolies from quietly hoarding your family photos to train facial recognition and generative commercial models.
+            </p>
+</div>
+<div class="mt-8 pt-4 border-t border-slate-100 flex items-center gap-2 font-mono text-xs text-slate-800">
+<span class="material-symbols-outlined text-base text-emerald-600">check_circle</span>
+<span class="font-semibold">Guards kids &amp; parents</span>
+</div>
+</div>
+<!-- Pillar 3 -->
+<div class="interactive-card bg-white border border-slate-200/90 rounded-2xl p-7 flex flex-col justify-between shadow-sm">
+<div>
+<div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 border border-blue-200 flex items-center justify-center mb-5 shadow-sm">
+<span class="material-symbols-outlined text-2xl">fingerprint</span>
+</div>
+<h3 class="font-display font-bold text-xl text-slate-900">Invisible Provenance</h3>
+<p class="text-slate-600 text-sm mt-2.5 leading-relaxed">
+              Embeds a permanent mathematical cryptographic watermark that proves original photo ownership without degrading image aesthetics or sharpness.
+            </p>
+</div>
+<div class="mt-8 pt-4 border-t border-slate-100 flex items-center gap-2 font-mono text-xs text-slate-800">
+<span class="material-symbols-outlined text-base text-emerald-600">check_circle</span>
+<span class="font-semibold">Legal digital certificate</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. VULNERABILITY SELF-CHECK CARD (Bounded, Elegant Depth with Interactive Focus Effect) -->
+<section class="w-full bg-[#F8FAFC] border-t border-slate-200/90 py-20 px-4 sm:px-6 lg:px-8">
+<div class="interactive-card max-w-4xl mx-auto bg-white border border-slate-200/90 rounded-3xl p-7 sm:p-10 shadow-card-elevated flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="flex flex-col gap-2.5 max-w-lg">
+<span class="font-mono text-xs font-bold text-rose-600 flex items-center gap-1.5 bg-rose-50 border border-rose-200 px-3 py-1 rounded-full w-fit">
+<span class="material-symbols-outlined text-sm">speed</span> 10-SECOND RISK CHECK
+        </span>
+<h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">
+          Is Your Face Exposed Right Now?
+        </h2>
+<p class="text-slate-600 text-sm leading-relaxed">Public portraits are crawled non-stop by scrapers. Check exposure:</p>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="px-3 py-1 bg-slate-50 text-slate-700 rounded-lg font-mono text-xs border border-slate-200">LinkedIn Profile</span>
+<span class="px-3 py-1 bg-slate-50 text-slate-700 rounded-lg font-mono text-xs border border-slate-200">Instagram / Threads</span>
+<span class="px-3 py-1 bg-slate-50 text-slate-700 rounded-lg font-mono text-xs border border-slate-200">Family Albums</span>
+<span class="px-3 py-1 bg-slate-50 text-slate-700 rounded-lg font-mono text-xs border border-slate-200">Company Bio</span>
+</div>
+</div>
+<div class="w-full md:w-64 bg-slate-50/80 border border-slate-200/90 rounded-2xl p-5 flex flex-col items-center text-center gap-3 shrink-0 shadow-sm">
+<span class="font-mono text-[11px] font-bold text-slate-600">AVERAGE UNCLOAKED RISK</span>
+<div class="relative w-24 h-24 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 100 100">
+<circle class="text-slate-200" cx="50" cy="50" fill="none" r="38" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-rose-500" cx="50" cy="50" fill="none" r="38" stroke="currentColor" stroke-dasharray="238" stroke-dashoffset="40" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center font-display font-black text-2xl text-rose-600">
+            85%
+          </div>
+</div>
+<p class="text-[11px] text-slate-500 font-mono">Over 4 million photos protected this year.</p>
+<a class="w-full py-2.5 bg-brandDark text-brandYellow rounded-xl font-display text-xs font-bold hover:bg-neutral-800 transition-colors shadow" data-path="test-photo" href="#protect-photo">
+          Scan My Photo Free
+        </a>
+</div>
+</div>
+</section>
+<!-- 8. REVIEWS & TESTIMONIALS (Crisp Outlined Cards with Drop Shadows) -->
+<section class="w-full bg-[#FBFBFC] border-t border-slate-200/90 py-20 px-4 sm:px-6 lg:px-8">
+</section>
+<!-- 9. FINAL CALL TO ACTION BANNER (Clean Framed Container with High Visual Pop & Focus Zoom) -->
+<section class="w-full bg-white py-20 px-4 sm:px-6 lg:px-8 border-t border-slate-200/90">
+<div class="interactive-card-dark max-w-4xl mx-auto bg-brandDark rounded-3xl p-8 sm:p-14 text-center flex flex-col items-center gap-6 text-white shadow-2xl relative overflow-hidden border border-slate-800">
+<!-- Subtle internal warm lighting accent -->
+<div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-amber-400/20 blur-3xl pointer-events-none"></div>
+<div class="w-14 h-14 rounded-2xl bg-brandYellow text-brandDark flex items-center justify-center shadow-lg border border-amber-300 relative z-10">
+<span class="material-symbols-outlined text-3xl">enhanced_encryption</span>
+</div>
+<h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl max-w-xl leading-tight relative z-10">
+        Take back control of your face today.
+      </h2>
+<p class="text-slate-300 text-sm sm:text-base max-w-md leading-relaxed relative z-10">Join 120,000+ people sharing portraits safely.</p>
+<div class="flex flex-col sm:flex-row items-center gap-3.5 pt-2 relative z-10">
+<a class="px-7 py-3.5 rounded-xl bg-brandYellow hover:bg-brandYellowHover text-brandDark font-display text-sm font-extrabold shadow-lg transition-all border border-amber-300" data-path="protect-now" href="#protect-photo">
+          Protect a Photo Free (3 Sec)
+        </a>
+<a class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-display text-sm font-semibold transition-colors border border-white/10" data-path="faq" href="#faq">
+          Read Safety FAQ
+        </a>
+</div>
+<div class="flex items-center gap-3 text-slate-400 font-mono text-xs pt-1 relative z-10">
+<span>Instant download</span>
+<span>•</span>
+<span>Works on all phones</span>
+<span>•</span>
+<span>100% on-device</span>
+</div>
+</div>
+</section>
+</main>
+<!-- DEMO MODAL -->
+<div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm items-center justify-center p-4 hidden" id="demoModal">
+<div class="bg-white w-full max-w-md rounded-2xl p-6 flex flex-col gap-4 shadow-2xl border border-slate-200">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 font-display font-bold text-slate-900"><span class="material-symbols-outlined text-amber-500 text-xl">play_circle</span>How PixelProof Works</div>
+<button class="text-slate-400 hover:text-slate-700" id="closeDemoBtn">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<p class="text-slate-600 text-xs">
+      Microscopic on-device noise perturbs facial vector nodes so scraper bots register only error telemetry:
+    </p>
+<div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col gap-2">
+<div class="flex justify-between font-mono text-[11px] text-slate-700">
+<span>1. Photo Ingested</span>
+<span class="text-emerald-600 font-bold">Done</span>
+</div>
+<div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+<div class="bg-brandDark h-full w-full"></div>
+</div>
+<div class="flex justify-between font-mono text-[11px] text-slate-700 pt-1">
+<span>2. Invisible Cloak Mask</span>
+<span class="text-amber-600 font-bold">Protected</span>
+</div>
+<div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+<div class="bg-brandYellow h-full w-4/5 animate-pulse"></div>
+</div>
+</div>
+<div class="flex justify-end pt-2">
+<button class="px-4 py-2 rounded-xl bg-brandDark text-brandYellow font-display text-xs font-bold border border-black/10" id="closeDemoBtn2">
+        Got It, Shield My Photos
+      </button>
+</div>
+</div>
+</div>
+<!-- 10. LIGHT / CLEAN FOOTER -->
+<footer class="w-full bg-slate-50 border-t border-slate-200/90 text-slate-600 font-sans" id="faq">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-10">
+<div class="lg:col-span-2 flex flex-col gap-3.5">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-xl bg-brandDark flex items-center justify-center text-brandYellow border border-black/10">
+<span class="material-symbols-outlined text-base">shield_lock</span>
+</div>
+<span class="font-display font-extrabold text-lg text-slate-900 tracking-tight">Pixel<span class="text-amber-500">Proof</span></span>
+</div>
+<p class="text-slate-500 text-xs max-w-sm leading-relaxed">Consumer on-device biometric defense against automated scraping.</p>
+<div class="flex flex-wrap items-center gap-2 pt-1 font-mono text-[10px] text-slate-500">
+<span class="px-2.5 py-1 rounded bg-white border border-slate-200 font-medium">ZERO-KNOWLEDGE PRIVACY</span>
+<span class="px-2.5 py-1 rounded bg-white border border-slate-200 font-medium">ON-DEVICE PROCESSING</span>
+</div>
+</div>
+<div class="flex flex-col gap-2.5">
+<h4 class="font-display font-bold text-xs text-slate-900 uppercase tracking-wider">Privacy &amp; Seals</h4>
+<nav class="flex flex-col gap-1.5 text-xs text-slate-500">
+<span>Local Cryptographic Buffer</span>
+<span>Strict No-Log Architecture</span>
+<span>Biometric Immunity Pledge</span>
+<span>SOC-2 Type II Certified</span>
+</nav>
+</div>
+<div class="flex flex-col gap-2.5">
+<h4 class="font-display font-bold text-xs text-slate-900 uppercase tracking-wider">Product</h4>
+<nav class="flex flex-col gap-1.5 text-xs text-slate-500">
+<a class="hover:text-slate-900 transition-colors" data-path="how-it-works" href="#how-it-works">How It Works</a>
+<a class="hover:text-slate-900 transition-colors" data-path="features" href="#features">Features</a>
+<a class="hover:text-slate-900 transition-colors" data-path="compare" href="#compare">Compare</a>
+<a class="hover:text-slate-900 transition-colors" data-path="pricing" href="#pricing">Pricing</a>
+</nav>
+</div>
+<div class="flex flex-col gap-2.5">
+<h4 class="font-display font-bold text-xs text-slate-900 uppercase tracking-wider">Pledge</h4>
+<p class="text-[11px] text-slate-500 leading-relaxed font-mono">
+          Original uncloaked images are never uploaded, stored, or used to fine-tune neural networks.
+        </p>
+<span class="font-mono text-[11px] text-emerald-600 font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          SYSTEM STATUS: OPERATIONAL
+        </span>
+</div>
+</div>
+<div class="pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+<p>© 2025 PixelProof Defense Labs Inc. All rights reserved.</p>
+<div class="flex items-center gap-4">
+<a class="hover:text-slate-700 transition-colors" data-path="privacy" href="#">Privacy Policy</a>
+<a class="hover:text-slate-700 transition-colors" data-path="terms" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Interactive Scripts: Fluid Before/After Split Slider & Demo Modal -->
+<script>
+  // Dynamic Before & After Slider Handler
+  const sliderInput = document.getElementById('comparisonSliderInput');
+  const humanViewLayer = document.getElementById('humanViewLayer');
+  const sliderDivider = document.getElementById('sliderDivider');
+
+  function updateSlider(val) {
+    if (humanViewLayer && sliderDivider) {
+      // Inset right edge based on inverted percentage
+      const rightInset = 100 - val;
+      humanViewLayer.style.clipPath = `inset(0 ${rightInset}% 0 0)`;
+      sliderDivider.style.left = `${val}%`;
+    }
+  }
+
+  if (sliderInput) {
+    sliderInput.addEventListener('input', (e) => {
+      updateSlider(e.target.value);
+    });
+  }
+
+  // Demo Modal Logic
+  const demoModalTrigger = document.getElementById('demoModalTrigger');
+  const demoModal = document.getElementById('demoModal');
+  const closeDemoBtn = document.getElementById('closeDemoBtn');
+  const closeDemoBtn2 = document.getElementById('closeDemoBtn2');
+
+  function openDemo() {
+    if (demoModal) {
+      demoModal.classList.remove('hidden');
+      demoModal.classList.add('flex');
+    }
+  }
+
+  function closeDemo() {
+    if (demoModal) {
+      demoModal.classList.remove('flex');
+      demoModal.classList.add('hidden');
+    }
+  }
+
+  if (demoModalTrigger) demoModalTrigger.addEventListener('click', openDemo);
+  if (closeDemoBtn) closeDemoBtn.addEventListener('click', closeDemo);
+  if (closeDemoBtn2) closeDemoBtn2.addEventListener('click', closeDemo);
+  if (demoModal) {
+    demoModal.addEventListener('click', (e) => {
+      if (e.target === demoModal) closeDemo();
+    });
+  }
+</script>
+</body></html>
