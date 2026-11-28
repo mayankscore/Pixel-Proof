@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+python-multipart
+sqlalchemy>=2,<3
+psycopg[binary]
+alembic
+pillow
+numpy<2
+opencv-python-headless
+invisible-watermark
+reedsolo
+transformers>=4.45,<5
+onnxruntime
+onnx>=1.14,<1.17
+onnx2torch
+huggingface_hub
+python-dotenv
