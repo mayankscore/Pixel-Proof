@@ -6,6 +6,7 @@ import tempfile
 from pathlib import Path
 
 def run():
+    """Run an end-to-end smoke test against temporary database and storage directories."""
     import numpy as np
     from PIL import Image
     from fastapi.testclient import TestClient

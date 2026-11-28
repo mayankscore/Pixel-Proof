@@ -1,14 +1,23 @@
+# API framework and ASGI server
 fastapi
 uvicorn
 python-multipart
+
+# Database, migrations, and PostgreSQL driver
 sqlalchemy>=2,<3
 psycopg[binary]
 alembic
+
+# Image and numerical processing
 pillow
 numpy<2
 opencv-python-headless
+
+# Watermarking and recovery
 invisible-watermark
 reedsolo
+
+# Vision models and Hugging Face model loading
 transformers>=4.45,<5
 onnxruntime
 onnx>=1.14,<1.17
